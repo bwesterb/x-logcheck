@@ -1,0 +1,18 @@
+# madhumakkhi, our Zigbee daemon on serf (radiator knobs and sensors).
+# Routine: start-up, time answers to knobs, unsupported reads, commands via
+# its socket, naming devices. Left visible: stick resets and network
+# restarts, new devices and short-address changes, and every error.
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: stick on [^ ]+: Z-Stack release [0-9.]+, build [0-9]+$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: stick on [^ ]+: Z-Stack release [0-9.]+, build [0-9]+$
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: network running: channel [0-9]+, PAN ID 0x[0-9a-f]{4}, extended PAN ID ([0-9a-f]{2} ){7}[0-9a-f]{2}$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: network running: channel [0-9]+, PAN ID 0x[0-9a-f]{4}, extended PAN ID ([0-9a-f]{2} ){7}[0-9a-f]{2}$
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: listening on [^ ]+$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: listening on [^ ]+$
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: time: answered 0x[0-9a-f]{4} endpoint [0-9]+, attributes \[[0-9a-f ]*\]$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: time: answered 0x[0-9a-f]{4} endpoint [0-9]+, attributes \[[0-9a-f ]*\]$
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: read of cluster 0x[0-9a-f]{4} attributes \[[0-9a-f ]*\] from 0x[0-9a-f]{4}: unsupported$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: read of cluster 0x[0-9a-f]{4} attributes \[[0-9a-f ]*\] from 0x[0-9a-f]{4}: unsupported$
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: api: (SREQ|AREQ) [0-9a-f]{2} [0-9a-f]{2} [A-Z0-9_?]+ \[[0-9a-f ]*\]( \(\+[0-9]+ bytes not logged\))?$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: api: (SREQ|AREQ) [0-9a-f]{2} [0-9a-f]{2} [A-Z0-9_?]+ \[[0-9a-f ]*\]( \(\+[0-9]+ bytes not logged\))?$
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: device 0x[0-9a-f]{4} \(([0-9a-f]{2}:){7}[0-9a-f]{2}\) named "[a-z0-9-]*"$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: device 0x[0-9a-f]{4} \(([0-9a-f]{2}:){7}[0-9a-f]{2}\) named "[a-z0-9-]*"$
