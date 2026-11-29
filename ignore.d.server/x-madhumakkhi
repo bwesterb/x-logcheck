@@ -1,7 +1,8 @@
 # madhumakkhi, our Zigbee daemon on serf (radiator knobs and sensors).
 # Routine: start-up, time answers to knobs, unsupported reads, commands via
-# its socket, naming devices. Left visible: stick resets and network
-# restarts, new devices and short-address changes, and every error.
+# its socket, naming devices, following a new HomeKit setpoint. Left visible:
+# stick resets and network restarts, new devices and short-address changes,
+# knobs set by hand, the HomeKit bridge not answering, and every error.
 ^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: stick on [^ ]+: Z-Stack release [0-9.]+, build [0-9]+$
 ^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: stick on [^ ]+: Z-Stack release [0-9.]+, build [0-9]+$
 ^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: network running: channel [0-9]+, PAN ID 0x[0-9a-f]{4}, extended PAN ID ([0-9a-f]{2} ){7}[0-9a-f]{2}$
@@ -16,3 +17,5 @@
 ^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: api: (SREQ|AREQ) [0-9a-f]{2} [0-9a-f]{2} [A-Z0-9_?]+ \[[0-9a-f ]*\]( \(\+[0-9]+ bytes not logged\))?$
 ^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: device 0x[0-9a-f]{4} \(([0-9a-f]{2}:){7}[0-9a-f]{2}\) named "[a-z0-9-]*"$
 ^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: device 0x[0-9a-f]{4} \(([0-9a-f]{2}:){7}[0-9a-f]{2}\) named "[a-z0-9-]*"$
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: setpoint: following [0-9]+(\.[0-9]+)? [^ ]{1,2}C$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: setpoint: following [0-9]+(\.[0-9]+)? [^ ]{1,2}C$
