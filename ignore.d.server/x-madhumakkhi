@@ -1,8 +1,14 @@
-# madhumakkhi, our Zigbee daemon on serf (radiator knobs and sensors).
+# madhumakkhi, our Zigbee daemon on serf: radiator knobs and sensors, room
+# targets, the boiler, HomeKit.
 # Routine: start-up, time answers to knobs, unsupported reads, commands via
-# its socket, naming devices, following a new HomeKit setpoint. Left visible:
-# stick resets and network restarts, new devices and short-address changes,
-# knobs set by hand, the HomeKit bridge not answering, and every error.
+# its socket, naming devices, room targets and modes from HomeKit, the CLI or
+# a turned knob, boiler demand and thermostat corrections, and writes to
+# knobs that missed a poll, MAC transaction expired: room writes are retried
+# every minute, temperatures come again with the next report.
+# Left visible: stick resets and network restarts, new devices and
+# short-address changes, the gateway not answering, a failed thermostat
+# setting, HomeKit errors, other delivery failures, and every other error.
+# From the HomeKit library only tlv8: EOF on the pairings endpoint is routine.
 ^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: stick on [^ ]+: Z-Stack release [0-9.]+, build [0-9]+$
 ^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: stick on [^ ]+: Z-Stack release [0-9.]+, build [0-9]+$
 ^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: network running: channel [0-9]+, PAN ID 0x[0-9a-f]{4}, extended PAN ID ([0-9a-f]{2} ){7}[0-9a-f]{2}$
@@ -17,5 +23,27 @@
 ^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: api: (SREQ|AREQ) [0-9a-f]{2} [0-9a-f]{2} [A-Z0-9_?]+ \[[0-9a-f ]*\]( \(\+[0-9]+ bytes not logged\))?$
 ^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: device 0x[0-9a-f]{4} \(([0-9a-f]{2}:){7}[0-9a-f]{2}\) named "[a-z0-9-]*"$
 ^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: device 0x[0-9a-f]{4} \(([0-9a-f]{2}:){7}[0-9a-f]{2}\) named "[a-z0-9-]*"$
-^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: setpoint: following [0-9]+(\.[0-9]+)? [^ ]{1,2}C$
-^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: setpoint: following [0-9]+(\.[0-9]+)? [^ ]{1,2}C$
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: rooms: [a-z0-9-]+ starts at [0-9]+(\.[0-9]+)? [^ ]{1,2}C$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: rooms: [a-z0-9-]+ starts at [0-9]+(\.[0-9]+)? [^ ]{1,2}C$
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: rooms: [a-z0-9-]+ target [0-9]+(\.[0-9]+)? [^ ]{1,2}C( \(turned on [a-z0-9-]+\))?$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: rooms: [a-z0-9-]+ target [0-9]+(\.[0-9]+)? [^ ]{1,2}C( \(turned on [a-z0-9-]+\))?$
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: rooms: [a-z0-9-]+ (off|heating)( \(turned on [a-z0-9-]+\))?$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: rooms: [a-z0-9-]+ (off|heating)( \(turned on [a-z0-9-]+\))?$
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: rooms: [^:]+ for [a-z0-9-]+ delivered$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: rooms: [^:]+ for [a-z0-9-]+ delivered$
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: rooms: [^:]+ for [a-z0-9-]+ not delivered: MAC: transaction expired$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: rooms: [^:]+ for [a-z0-9-]+ not delivered: MAC: transaction expired$
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: external temperature for [a-z0-9-]+ from [a-z0-9-]+ not delivered: MAC: transaction expired$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: external temperature for [a-z0-9-]+ from [a-z0-9-]+ not delivered: MAC: transaction expired$
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: boiler: heat for [a-z0-9-]+(, [a-z0-9-]+)* \(thermostat [0-9]+ [^ ]{1,2}C\)$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: boiler: heat for [a-z0-9-]+(, [a-z0-9-]+)* \(thermostat [0-9]+ [^ ]{1,2}C\)$
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: boiler: no room asks for heat \(thermostat [0-9]+ [^ ]{1,2}C\)$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: boiler: no room asks for heat \(thermostat [0-9]+ [^ ]{1,2}C\)$
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: boiler: thermostat at [0-9]+ [^ ]{1,2}C instead of [0-9]+: correcting$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: boiler: thermostat at [0-9]+ [^ ]{1,2}C instead of [0-9]+: correcting$
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: boiler: gateway [^ ]+ answers again$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: boiler: gateway [^ ]+ answers again$
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: homekit: [0-9]+ rooms on [^ ]+$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: homekit: [0-9]+ rooms on [^ ]+$
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: INFO [0-9/]{10} [0-9:]{8} pairings\.go:41: tlv8: EOF$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: INFO [0-9/]{10} [0-9:]{8} pairings\.go:41: tlv8: EOF$
