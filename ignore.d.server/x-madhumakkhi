@@ -58,3 +58,11 @@
 ^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: device [a-z0-9-]+: model [-._[:alnum:]]+$
 ^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: http: switches on [^ ]+$
 ^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: http: switches on [^ ]+$
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: otgw: following [0-9.]+$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: otgw: following [0-9.]+$
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: otgw: water [0-9]+ °C \(.*\)$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: otgw: water [0-9]+ °C \(.*\)$
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: otgw: water [0-9]+ °C, paused until [0-9:]{8} \(.*\)$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: otgw: water [0-9]+ °C, paused until [0-9:]{8} \(.*\)$
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: otgw: heating off \(.*\)$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: otgw: heating off \(.*\)$
