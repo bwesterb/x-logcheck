@@ -1,8 +1,9 @@
 # madhumakkhi, our Zigbee daemon on serf: radiator knobs and sensors, room
-# targets, the boiler, HomeKit.
+# targets, the boiler, switches, HomeKit.
 # Routine: start-up, time answers to knobs, unsupported reads, commands via
-# its socket, naming devices, room targets and modes from HomeKit, the CLI or
-# a turned knob, boiler demand and thermostat corrections, and writes to
+# its socket, naming devices and learning their models, room targets and
+# modes from HomeKit, the CLI or a turned knob, switching a switch, the LAN
+# listener, boiler demand, boosts and thermostat corrections, and writes to
 # knobs that missed a poll, MAC transaction expired: room writes are retried
 # every minute, temperatures come again with the next report.
 # Left visible: stick resets and network restarts, new devices and
@@ -43,7 +44,17 @@
 ^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: boiler: thermostat at [0-9]+ [^ ]{1,2}C instead of [0-9]+: correcting$
 ^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: boiler: gateway [^ ]+ answers again$
 ^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: boiler: gateway [^ ]+ answers again$
-^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: homekit: [0-9]+ rooms on [^ ]+$
-^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: homekit: [0-9]+ rooms on [^ ]+$
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: homekit: [0-9]+ rooms( and [0-9]+ switches)? on [^ ]+$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: homekit: [0-9]+ rooms( and [0-9]+ switches)? on [^ ]+$
 ^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: INFO [0-9/]{10} [0-9:]{8} pairings\.go:41: tlv8: EOF$
 ^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: INFO [0-9/]{10} [0-9:]{8} pairings\.go:41: tlv8: EOF$
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: boiler: boost for [a-z0-9-]+(, [a-z0-9-]+)*$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: boiler: boost for [a-z0-9-]+(, [a-z0-9-]+)*$
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: boiler: boost over$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: boiler: boost over$
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: switches: [a-z0-9-]+ (on|off)$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: switches: [a-z0-9-]+ (on|off)$
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: device [a-z0-9-]+: model [-._[:alnum:]]+$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: device [a-z0-9-]+: model [-._[:alnum:]]+$
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: http: switches on [^ ]+$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: http: switches on [^ ]+$

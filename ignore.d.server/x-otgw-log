@@ -1,0 +1,4 @@
+# otgw-log on serf: logs the OpenTherm Gateway's messages to /var/log/otgw.
+# Routine: (re)connecting. Left visible: the stream breaking or not connecting.
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ otgw-log\[[[:digit:]]+\]: connected to [0-9.]+:[0-9]+$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ otgw-log\[[[:digit:]]+\]: connected to [0-9.]+:[0-9]+$
