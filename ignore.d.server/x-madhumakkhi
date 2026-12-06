@@ -26,10 +26,10 @@
 ^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: device 0x[0-9a-f]{4} \(([0-9a-f]{2}:){7}[0-9a-f]{2}\) named "[a-z0-9-]*"$
 ^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: rooms: [a-z0-9-]+ starts at [0-9]+(\.[0-9]+)? [^ ]{1,2}C$
 ^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: rooms: [a-z0-9-]+ starts at [0-9]+(\.[0-9]+)? [^ ]{1,2}C$
-^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: rooms: [a-z0-9-]+ target [0-9]+(\.[0-9]+)? [^ ]{1,2}C( \(turned on [a-z0-9-]+\))?$
-^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: rooms: [a-z0-9-]+ target [0-9]+(\.[0-9]+)? [^ ]{1,2}C( \(turned on [a-z0-9-]+\))?$
-^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: rooms: [a-z0-9-]+ (off|heating)( \(turned on [a-z0-9-]+\))?$
-^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: rooms: [a-z0-9-]+ (off|heating)( \(turned on [a-z0-9-]+\))?$
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: rooms: [a-z0-9-]+ target [0-9]+(\.[0-9]+)? [^ ]{1,2}C( \((turned on [a-z0-9-]+|homekit [0-9a-f.:]+|api)\))?$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: rooms: [a-z0-9-]+ target [0-9]+(\.[0-9]+)? [^ ]{1,2}C( \((turned on [a-z0-9-]+|homekit [0-9a-f.:]+|api)\))?$
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: rooms: [a-z0-9-]+ (off|heating)( \((turned on [a-z0-9-]+|homekit [0-9a-f.:]+|api)\))?$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: rooms: [a-z0-9-]+ (off|heating)( \((turned on [a-z0-9-]+|homekit [0-9a-f.:]+|api)\))?$
 ^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: rooms: [^:]+ for [a-z0-9-]+ delivered$
 ^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: rooms: [^:]+ for [a-z0-9-]+ delivered$
 ^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: rooms: [^:]+ for [a-z0-9-]+ not delivered: MAC: transaction expired$
