@@ -36,10 +36,10 @@
 ^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: rooms: [^:]+ for [a-z0-9-]+ not delivered: MAC: transaction expired$
 ^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: external temperature for [a-z0-9-]+ from [a-z0-9-]+ not delivered: MAC: transaction expired$
 ^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: external temperature for [a-z0-9-]+ from [a-z0-9-]+ not delivered: MAC: transaction expired$
-^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: boiler: heat for [a-z0-9-]+(, [a-z0-9-]+)* \(thermostat [0-9]+ [^ ]{1,2}C\)$
-^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: boiler: heat for [a-z0-9-]+(, [a-z0-9-]+)* \(thermostat [0-9]+ [^ ]{1,2}C\)$
-^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: boiler: no room asks for heat \(thermostat [0-9]+ [^ ]{1,2}C\)$
-^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: boiler: no room asks for heat \(thermostat [0-9]+ [^ ]{1,2}C\)$
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: boiler: heat for [a-z0-9-]+(, [a-z0-9-]+)*( \(thermostat [0-9]+ [^ ]{1,2}C\))?$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: boiler: heat for [a-z0-9-]+(, [a-z0-9-]+)*( \(thermostat [0-9]+ [^ ]{1,2}C\))?$
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: boiler: no room asks for heat( \(thermostat [0-9]+ [^ ]{1,2}C\))?$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: boiler: no room asks for heat( \(thermostat [0-9]+ [^ ]{1,2}C\))?$
 ^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: boiler: thermostat at [0-9]+ [^ ]{1,2}C instead of [0-9]+: correcting$
 ^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: boiler: thermostat at [0-9]+ [^ ]{1,2}C instead of [0-9]+: correcting$
 ^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: boiler: gateway [^ ]+ answers again$
