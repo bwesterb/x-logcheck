@@ -66,3 +66,17 @@
 ^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: otgw: water [0-9]+ °C, paused until [0-9:]{8} \(.*\)$
 ^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: otgw: heating off \(.*\)$
 ^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: otgw: heating off \(.*\)$
+# 🤖 2026-12-29: ventilation (chosen speeds, automatic) and closed knobs nudged open. Visible: knobs
+# that don't open, and pankha or the fan not answering.
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: fan: [[:digit:]]+% until [[:digit:]:]+ \((homekit [[:xdigit:].:]+|api|the remote or pankha's page)\)$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: fan: [[:digit:]]+% until [[:digit:]:]+ \((homekit [[:xdigit:].:]+|api|the remote or pankha's page)\)$
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: fan: ([[:digit:]]+% chosen, automatic asks [[:digit:]]+%: automatic|[[:digit:]]+%, as automatic|automatic) \((homekit [[:xdigit:].:]+|api|the remote or pankha's page)\)$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: fan: ([[:digit:]]+% chosen, automatic asks [[:digit:]]+%: automatic|[[:digit:]]+%, as automatic|automatic) \((homekit [[:xdigit:].:]+|api|the remote or pankha's page)\)$
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: fan: automatic [[:digit:]]+% -> [[:digit:]]+%: ([a-z0-9-]+ [[:digit:]]+ points more humid|nothing asks for more)$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: fan: automatic [[:digit:]]+% -> [[:digit:]]+%: ([a-z0-9-]+ [[:digit:]]+ points more humid|nothing asks for more)$
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: fan: [[:digit:]]+% was chosen [[:digit:]hms]+ ago: automatic again$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: fan: [[:digit:]]+% was chosen [[:digit:]hms]+ ago: automatic again$
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: rooms: nudging [a-z0-9-]+ open \([a-z0-9-]+ [[:digit:].]+ [^ ]{1,2}C below target\)$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: rooms: nudging [a-z0-9-]+ open \([a-z0-9-]+ [[:digit:].]+ [^ ]{1,2}C below target\)$
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: rooms: [a-z0-9-]+ opened after [[:digit:]hms]+$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ madhumakkhi\[[[:digit:]]+\]: rooms: [a-z0-9-]+ opened after [[:digit:]hms]+$

@@ -1,0 +1,3 @@
+# 🤖 2026-12-29: lm-sensors.service prints all readings at boot; lines ending in ALARM or FAULT stay visible
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ sensors\[[[:digit:]]+\]: ([[:alnum:]_]+-pci-[[:xdigit:]]{4}|Adapter: PCI adapter|[[:alnum:] ]+: +[-+]?[[:digit:].]+( (m?V|m?W|MHz)|[^ ]{1,2}C)( +\([^)]*\))?| +\(crit = [-+[:digit:].]+[^ ]{1,2}C\))$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ sensors\[[[:digit:]]+\]: ([[:alnum:]_]+-pci-[[:xdigit:]]{4}|Adapter: PCI adapter|[[:alnum:] ]+: +[-+]?[[:digit:].]+( (m?V|m?W|MHz)|[^ ]{1,2}C)( +\([^)]*\))?| +\(crit = [-+[:digit:].]+[^ ]{1,2}C\))$

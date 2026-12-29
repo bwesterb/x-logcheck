@@ -1,0 +1,3 @@
+# 🤖 2026-12-29: hourly check on serf; anything found stays visible
+^\w{3} [ :[:digit:]]{11} [._[:alnum:]-]+ check_oci\.py\[[[:digit:]]+\]: oci: nothing new$
+^[[:digit:]]{4}-[[:digit:]]{2}-[[:digit:]]{2}T[[:digit:]]{2}:[[:digit:]]{2}:[[:digit:]]{2}\.[[:digit:]]+[+-][[:digit:]]{2}:[[:digit:]]{2} [._[:alnum:]-]+ check_oci\.py\[[[:digit:]]+\]: oci: nothing new$
